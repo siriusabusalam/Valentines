@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>No Pressure 👀</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(90deg, #ADD8E6, #FAFAD2);
+      overflow-x: hidden;   /* allow vertical scrolling on end page */
+      overflow-y: auto;
+    }
+
+    .page {
+      text-align: center;
+      padding: 40px 20px;   /* gives space when scrolling */
+      max-width: 700px;
+      width: 100%;
+    }
+
+    img {
+      width: 500px;
+      max-width: 70vw;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+      margin: 20px 0;
+      font-size: 28px;
+      color: #333;
+    }
+
+    .buttons {
+      margin-top: 25px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    button {
+      padding: 12px 28px;
+      font-size: 20px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    #yesBtn { background: #4CAF50; color: white; }
+    #noBtn  { background: #ff4d4d; color: white; }
+
+    .hidden { display: none; }
+
+    #endPage h1 {
+      color: #4CAF50;
+      font-size: 32px;
+    }
+
+    #noCountText {
+      margin-top: 10px;
+      font-size: 20px;
+      color: #555;
+    }
+
+    #resultImage {
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HOME PAGE -->
+  <div id="homePage" class="page">
+    <img src="https://media.tenor.com/fvOiiaYEwIMAAAAM/gumball-tawog.gif" alt="Main GIF" />
+	<br><br><br>
+    <h1>Angel Leah Norman</h1>
+	<h1>Will you be my Valentine's?</h1>
+
+    <div class="buttons">
+      <button id="yesBtn">YES OF COURSE!!!</button>
+      <button id="noBtn">Nah</button>
+    </div>
+  </div>
+
+  <!-- END PAGE -->
+  <div id="endPage" class="page hidden">
+    <h1 style="color:FireBrick;">HAPPY VALENTINE'S!!!</h1>
+	<br>
+	<h2>You're invited to movie night<h2>
+	<img src="https://m.media-amazon.com/images/M/MV5BNmI5M2EzZDUtZTBkZS00YWFmLWFhZTMtNjc3YTllZDBhODQ4XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"/>
+	<br><br>
+	<h1 style="color:FireBrick;">Itinerary: </h1>
+	<h2>Movie: My Girl</h2>
+	<h2>Food: Subway</h2>
+	<h2>Games: Plato jom</h2>
+	
+	<br><br><br>
+	<h1 style="color:FireBrick;">Also...</h1>
+    <p id="noCountText"></p>
+
+    <!-- Image that changes depending on behavior -->
+    <img id="resultImage" src="" alt="Result Image" />
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const homePage = document.getElementById("homePage");
+    const endPage = document.getElementById("endPage");
+    const noCountText = document.getElementById("noCountText");
+    const resultImage = document.getElementById("resultImage");
+
+    let yesScale = 1;
+    let escaping = false;
+    let noClicks = 0;
+
+    function moveNoButton() {
+      const padding = 10;
+
+      if (!escaping) {
+        const rect = noBtn.getBoundingClientRect();
+        noBtn.style.position = "fixed";
+        noBtn.style.left = rect.left + "px";
+        noBtn.style.top = rect.top + "px";
+        escaping = true;
+      }
+
+      const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+      const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+      const randomX = Math.max(padding, Math.random() * maxX);
+      const randomY = Math.max(padding, Math.random() * maxY);
+
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+
+      yesScale += 1.50;
+      yesBtn.style.transform = `scale(${yesScale})`;
+
+      noClicks++;
+    }
+
+    noBtn.addEventListener("click", moveNoButton);
+
+    yesBtn.addEventListener("click", () => {
+      homePage.classList.add("hidden");
+      endPage.classList.remove("hidden");
+
+      // Change message + image depending on behavior
+      if (noClicks === 0) {
+        noCountText.textContent = "Clicking Yes first try?";
+        resultImage.src = "https://media.tenor.com/ZARBViZffU4AAAAM/hd-smirk.gif";   // ← replace
+        resultImage.alt = "No hesitation";
+
+      } else if (noClicks === 1) {
+        noCountText.textContent = "You clicked No once... okay i see you";
+        resultImage.src = "https://media.tenor.com/ugqUfNm44zAAAAAM/regular-show-rigby.gif";    // ← replace
+        resultImage.alt = "Tried once";
+
+      } else {
+        noCountText.textContent = `Clicking No ${noClicks} times is lowkey crazy.`;
+        resultImage.src = "https://media.tenor.com/L4QUJbE-Zc8AAAAM/cat-cat-side-eye.gif"; // ← replace
+        resultImage.alt = "Persistent but lost";
+      }
+    });
+  </script>
+
+</body>
+</html>
